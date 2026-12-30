@@ -1,0 +1,129 @@
+{
+  "name": "Quote follow-up | reply before reminder",
+  "nodes": [
+    {
+      "node": "Run sample",
+      "outputs": [
+        1
+      ]
+    },
+    {
+      "node": "Two snapshots",
+      "outputs": [
+        1
+      ]
+    },
+    {
+      "node": "Recheck 8 quotes",
+      "outputs": [
+        8
+      ]
+    },
+    {
+      "node": "Draft allowed?",
+      "outputs": [
+        1,
+        7
+      ]
+    },
+    {
+      "node": "Preview only",
+      "outputs": [
+        1
+      ]
+    },
+    {
+      "node": "Withhold",
+      "outputs": [
+        7
+      ]
+    },
+    {
+      "node": "Collect both paths",
+      "outputs": [
+        8
+      ]
+    },
+    {
+      "node": "Assert eight outcomes",
+      "outputs": [
+        8
+      ]
+    }
+  ],
+  "lastNode": "Assert eight outcomes",
+  "result": [
+    {
+      "quote": "Q-041",
+      "status": "STOP",
+      "reason": "Customer replied",
+      "repeats": 0,
+      "draftKey": null,
+      "previous": "DRAFT",
+      "removed": true
+    },
+    {
+      "quote": "Q-042",
+      "status": "STOP",
+      "reason": "Visit booked",
+      "repeats": 0,
+      "draftKey": null,
+      "previous": "DRAFT",
+      "removed": true
+    },
+    {
+      "quote": "Q-043",
+      "status": "DRAFT",
+      "reason": "Ready for review",
+      "repeats": 1,
+      "draftKey": "Q-043/follow-up/1",
+      "previous": "DRAFT",
+      "removed": false
+    },
+    {
+      "quote": "Q-044",
+      "status": "STOP",
+      "reason": "No permission",
+      "repeats": 0,
+      "draftKey": null,
+      "previous": "STOP",
+      "removed": false
+    },
+    {
+      "quote": "Q-045",
+      "status": "REVIEW",
+      "reason": "Delivery unknown",
+      "repeats": 0,
+      "draftKey": null,
+      "previous": "REVIEW",
+      "removed": false
+    },
+    {
+      "quote": "Q-046",
+      "status": "STOP",
+      "reason": "Already sent",
+      "repeats": 0,
+      "draftKey": null,
+      "previous": "STOP",
+      "removed": false
+    },
+    {
+      "quote": "Q-047",
+      "status": "WAIT",
+      "reason": "Not due",
+      "repeats": 0,
+      "draftKey": null,
+      "previous": "WAIT",
+      "removed": false
+    },
+    {
+      "quote": "Q-048",
+      "status": "REVIEW",
+      "reason": "Conflicting event ID",
+      "repeats": null,
+      "draftKey": null,
+      "previous": "REVIEW",
+      "removed": false
+    }
+  ]
+}

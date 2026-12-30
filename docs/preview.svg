@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="348" viewBox="0 0 1040 348" role="img" aria-labelledby="title description">
+<title id="title">Three reminders become one draft</title>
+<desc id="description">A customer answered and a second customer booked. Only Q-043 still needs review. No messages were sent.</desc>
+<rect width="1040" height="348" rx="26" fill="#f3f6fa"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="44" y="46" font-weight="bold" font-size="15" fill="#275fbe" letter-spacing="2">QUOTE FOLLOW-UP</text>
+<text x="44" y="91" font-size="34" font-weight="bold" fill="#142941">Who still needs a reminder?</text>
+<text x="995" y="88" text-anchor="end" font-size="17" fill="#526679">8 quotes  /  0 messages sent</text>
+<path d="M44 115H996" stroke="#d3dce6"/>
+<g font-size="15" fill="#586575" font-weight="bold"><text x="44" y="150">16:00 UTC</text><text x="467" y="150">CHANGES</text><text x="995" y="150" text-anchor="end">16:02 UTC</text></g>
+<g fill="none" stroke-width="4" stroke-linecap="round">
+<path d="M136 187H438 M136 240H438" stroke="#a8bacd"/>
+<path d="M136 294H438 M654 294H816" stroke="#057756"/>
+<path d="M655 187H816 M655 240H816" stroke="#a8bacd" stroke-dasharray="2 8"/>
+</g>
+<g font-size="19" font-weight="bold" fill="#1e3755">
+<text x="44" y="194">Q-041</text><text x="44" y="247">Q-042</text><text x="44" y="301" fill="#027451">Q-043</text>
+</g>
+<g font-size="19" fill="#34485e">
+<text x="467" y="194">Customer replied</text><text x="467" y="247">Visit booked</text><text x="467" y="301">No change</text>
+</g>
+<rect x="844" y="271" width="152" height="46" rx="23" fill="#d2f3e5"/>
+<g font-weight="bold" font-size="17" fill="#566476" text-anchor="middle">
+<text x="920" y="194">Stopped</text><text x="920" y="247">Stopped</text><text x="920" y="300" fill="#006246">Review draft</text></g></g></svg>

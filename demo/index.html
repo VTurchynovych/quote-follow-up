@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote review · Vladyslav Turchynovych</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 36" width="36" height="32"><path fill="currentColor" d="M1 4h7l8 17 7-17h18l-3 6h-5v22h-6V10h-1L16 34Z"/></svg> <span>Vladyslav Turchynovych</span></div>
+ <div class="languages" role="group" aria-label="Language / Język"><button id="en" aria-pressed="true" lang="en">EN</button><button id="pl" aria-pressed="false" lang="pl">PL</button></div>
+</header>
+<main>
+ <div class="title"><div><p class="kicker" data-t="label">SALES OPERATIONS</p>
+ <h1 data-t="title">Who still needs a reminder?</h1></div>
+ <p class="side" data-t="side">Eight fictional quotes. No emails are sent.</p></div>
+ <section class="summary" aria-label="Execution">
+   <div class="meter"><div><span class="time">16:00 UTC</span><strong id="open">3</strong><span data-t="queued">Queued</span></div>
+   <div id="strands" aria-hidden="true"></div>
+   <div><span class="time">16:02 UTC</span><strong class="accent" id="left">1</strong><span data-t="draft">To review</span></div></div>
+   <div class="events"><h2 data-t="between">What happened in two minutes?</h2>
+    <div id="choices">
+     <label><input id="reply" type="checkbox" checked><span class="switch"></span><span class="when">16:01</span> <b>Q-041</b><span data-t="reply">Customer replied</span></label>
+     <label><input id="book" type="checkbox" checked><span class="switch"></span><span class="when">16:02</span> <b>Q-042</b><span data-t="book">Visit booked</span></label>
+    </div>
+    <div class="footer"><button class="replay" id="replay" data-t="replay">Replay checks</button><span id="verdict" aria-live="polite"></span></div>
+   </div>
+ </section>
+ <div class="review">
+  <section class="ledger">
+   <div class="list-head"><h2 data-t="list">Decision log</h2><button class="link" id="export" data-t="export">Download JSON ↓</button></div>
+   <div class="row heading" aria-hidden="true"><span data-t="quote">Quote</span><span>16:00</span><span>16:02</span><span data-t="reason">Reason</span></div>
+   <div id="rows"></div>
+  </section>
+  <aside id="detail" aria-live="polite"></aside>
+ </div>
+</main>
+<footer><span data-t="footer">Synthetic example · Local simulation · No account required</span><span>VT / 08</span></footer>
+<script src="../src/policy.js"></script>
+<script src="fixture.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,235 @@
+{
+  "name": "Quote follow-up | reply before reminder",
+  "active": false,
+  "nodes": [
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c801",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        320
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c802",
+      "name": "Two snapshots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        320
+      ],
+      "parameters": {
+        "jsCode": "return [{json: {\n  \"asOf\": \"2026-03-16T16:00:00Z\",\n  \"checkAt\": \"2026-03-16T16:02:00Z\",\n  \"quotes\": [\n    {\n      \"id\": \"Q-041\",\n      \"due\": \"2026-03-16T16:00:00Z\"\n    },\n    {\n      \"id\": \"Q-042\",\n      \"due\": \"2026-03-16T16:00:00Z\"\n    },\n    {\n      \"id\": \"Q-043\",\n      \"due\": \"2026-03-16T16:00:00Z\"\n    },\n    {\n      \"id\": \"Q-044\",\n      \"due\": \"2026-03-16T16:00:00Z\"\n    },\n    {\n      \"id\": \"Q-045\",\n      \"due\": \"2026-03-16T16:00:00Z\"\n    },\n    {\n      \"id\": \"Q-046\",\n      \"due\": \"2026-03-16T16:00:00Z\"\n    },\n    {\n      \"id\": \"Q-047\",\n      \"due\": \"2026-03-16T20:00:00Z\"\n    },\n    {\n      \"id\": \"Q-048\",\n      \"due\": \"2026-03-16T16:00:00Z\"\n    }\n  ],\n  \"events\": [\n    {\n      \"source\": \"CRM\",\n      \"id\": \"P1\",\n      \"quote\": \"Q-041\",\n      \"at\": \"2026-03-16T08:00:00Z\",\n      \"kind\": \"granted\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"P2\",\n      \"quote\": \"Q-042\",\n      \"at\": \"2026-03-16T08:00:00Z\",\n      \"kind\": \"granted\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"P3\",\n      \"quote\": \"Q-043\",\n      \"at\": \"2026-03-16T08:00:00Z\",\n      \"kind\": \"granted\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"P3\",\n      \"quote\": \"Q-043\",\n      \"at\": \"2026-03-16T08:00:00Z\",\n      \"kind\": \"granted\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"P5\",\n      \"quote\": \"Q-045\",\n      \"at\": \"2026-03-16T08:00:00Z\",\n      \"kind\": \"granted\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"P6\",\n      \"quote\": \"Q-046\",\n      \"at\": \"2026-03-16T08:00:00Z\",\n      \"kind\": \"granted\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"P7\",\n      \"quote\": \"Q-047\",\n      \"at\": \"2026-03-16T08:00:00Z\",\n      \"kind\": \"granted\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"P8\",\n      \"quote\": \"Q-048\",\n      \"at\": \"2026-03-16T08:00:00Z\",\n      \"kind\": \"granted\"\n    },\n    {\n      \"source\": \"MAIL\",\n      \"id\": \"T5\",\n      \"quote\": \"Q-045\",\n      \"at\": \"2026-03-16T15:52:00Z\",\n      \"kind\": \"uncertain\"\n    },\n    {\n      \"source\": \"MAIL\",\n      \"id\": \"T6\",\n      \"quote\": \"Q-046\",\n      \"at\": \"2026-03-16T15:58:00Z\",\n      \"kind\": \"sent\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"A8\",\n      \"quote\": \"Q-048\",\n      \"at\": \"2026-03-16T15:21:00Z\",\n      \"kind\": \"accepted\"\n    },\n    {\n      \"source\": \"CRM\",\n      \"id\": \"A8\",\n      \"quote\": \"Q-048\",\n      \"at\": \"2026-03-16T15:22:00Z\",\n      \"kind\": \"granted\"\n    }\n  ],\n  \"arrivals\": [\n    {\n      \"source\": \"MAIL\",\n      \"id\": \"R1\",\n      \"quote\": \"Q-041\",\n      \"at\": \"2026-03-16T16:01:00Z\",\n      \"kind\": \"replied\"\n    },\n    {\n      \"source\": \"CALENDAR\",\n      \"id\": \"B2\",\n      \"quote\": \"Q-042\",\n      \"at\": \"2026-03-16T16:02:00Z\",\n      \"kind\": \"booked\"\n    }\n  ]\n}}];"
+      }
+    },
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c803",
+      "name": "Recheck 8 quotes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        320
+      ],
+      "parameters": {
+        "jsCode": "// Pure decision engine. This same file runs in Node, in the browser and in n8n.\nfunction evaluateQuotes(input) {\n  'use strict';\n  const instant = (text) => {\n    if (typeof text !== 'string' || !/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$/.test(text)) return null;\n    const ms = Date.parse(text);\n    return Number.isFinite(ms) && new Date(ms).toISOString() === text.replace('Z', '.000Z') ? ms : null;\n  };\n  if (!input || !Array.isArray(input.quotes) || !Array.isArray(input.events)) {\n    throw new TypeError('Expected quotes and events arrays');\n  }\n  const now = instant(input.asOf);\n  if (now === null) throw new RangeError('asOf must be a UTC timestamp');\n  const validKey = (s) => typeof s === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,47}$/.test(s);\n  const known = new Set(['granted', 'declined', 'replied', 'booked', 'accepted', 'sent', 'uncertain']);\n  const rows = new Map();\n  for (const q of input.quotes) {\n    if (!q || !validKey(q.id) || rows.has(q.id)) throw new Error('Missing or duplicate quote key');\n    const due = instant(q.due);\n    rows.set(q.id, { due, flags: new Set(), problems: new Set(), repeats: 0 });\n  }\n  const events = new Map();\n  for (const e of input.events) {\n    if (!e || !rows.has(e.quote)) throw new Error('Cannot attribute event to a quote');\n    const row = rows.get(e.quote);\n    const time = instant(e.at);\n    if (!validKey(e.source) || !validKey(e.id) || time === null || !known.has(e.kind)) {\n      row.problems.add('Invalid event');\n      continue;\n    }\n    const key = e.source + '/' + e.id;\n    const payload = JSON.stringify([e.quote, e.kind, e.at]);\n    const old = events.get(key);\n    if (old) {\n      if (old.payload === payload && !old.conflict) {\n        row.repeats += 1;\n      } else {\n        old.conflict = true;\n        rows.get(old.quote).problems.add('Conflicting event ID');\n        row.problems.add('Conflicting event ID');\n      }\n    } else {\n      events.set(key, { quote: e.quote, kind: e.kind, time, payload, conflict: false });\n    }\n  }\n  for (const e of events.values()) {\n    if (e.conflict) continue;\n    const row = rows.get(e.quote);\n    if (e.time > now) row.problems.add('Future event');\n    else row.flags.add(e.kind);\n  }\n  // Evidence is cumulative for one quote and one reminder. A later grant never\n  // overrides an opt-out. Reopening requires a separate business decision.\n  const decisions = [];\n  for (const [id, row] of rows) {\n    const { due, flags, problems } = row;\n    const repeats = problems.has('Conflicting event ID') ? null : row.repeats;\n    const decide = (status, reason) => decisions.push({\n      quote: id, status, reason, repeats,\n      draftKey: status === 'DRAFT' ? id + '/follow-up/1' : null,\n    });\n    if (flags.has('declined')) decide('STOP', 'Opted out');\n    else if (flags.has('booked')) decide('STOP', 'Visit booked');\n    else if (flags.has('accepted')) decide('STOP', 'Quote accepted');\n    else if (flags.has('replied')) decide('STOP', 'Customer replied');\n    else if (flags.has('sent')) decide('STOP', 'Already sent');\n    else if (flags.has('uncertain')) decide('REVIEW', 'Delivery unknown');\n    else if (problems.size) decide('REVIEW', [...problems].sort()[0]);\n    else if (due === null) decide('REVIEW', 'Invalid deadline');\n    else if (!flags.has('granted')) decide('STOP', 'No permission');\n    else if (now < due) decide('WAIT', 'Not due');\n    else decide('DRAFT', 'Ready for review');\n  }\n  return decisions.sort((a, b) => a.quote < b.quote ? -1 : a.quote > b.quote ? 1 : 0);\n}\n\n// A second read may remove candidates. A newly eligible quote waits for a new run.\nfunction reviewBatch(batch) {\n  if (!batch || !Array.isArray(batch.arrivals)) throw new TypeError('A second snapshot is required');\n  const initial = evaluateQuotes(batch);\n  const final = evaluateQuotes({ ...batch, events: batch.events.concat(batch.arrivals), asOf: batch.checkAt });\n  if (Date.parse(batch.checkAt) < Date.parse(batch.asOf)) throw new RangeError('Check predates the queue');\n  return final.map((d, i) => {\n    const previous = initial[i].status;\n    const paused = previous !== 'DRAFT' && d.status === 'DRAFT';\n    const result = paused ? { ...d, status: 'WAIT', reason: 'Next run', draftKey: null } : d;\n    return { ...result, previous, removed: previous === 'DRAFT' && result.status !== 'DRAFT' };\n  });\n}\nreturn reviewBatch($input.first().json).map(json => ({json}));"
+      }
+    },
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c804",
+      "name": "Draft allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        700,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2073240f-016b-4575-8e90-03b3c151c820",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "DRAFT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c805",
+      "name": "Preview only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        184
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r}) => {\n  if (!r.draftKey || r.removed) throw Error('Ineligible draft');\n  return {json:{...r, lane:'preview', text:'Any questions about your estimate '+r.quote+'? Reply here if you would like to discuss it.'}};\n});"
+      }
+    },
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c806",
+      "name": "Withhold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        464
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r}) => {\n  if (r.draftKey) throw Error('Draft key on blocked record');\n  return {json:{...r, lane:'withheld', text:null}};\n});"
+      }
+    },
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c807",
+      "name": "Collect both paths",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1210,
+        320
+      ],
+      "parameters": {
+        "mode": "append"
+      }
+    },
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c808",
+      "name": "Assert eight outcomes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1460,
+        320
+      ],
+      "parameters": {
+        "jsCode": "const expected = [\n  {\n    \"quote\": \"Q-041\",\n    \"status\": \"STOP\",\n    \"reason\": \"Customer replied\",\n    \"repeats\": 0,\n    \"draftKey\": null,\n    \"previous\": \"DRAFT\",\n    \"removed\": true\n  },\n  {\n    \"quote\": \"Q-042\",\n    \"status\": \"STOP\",\n    \"reason\": \"Visit booked\",\n    \"repeats\": 0,\n    \"draftKey\": null,\n    \"previous\": \"DRAFT\",\n    \"removed\": true\n  },\n  {\n    \"quote\": \"Q-043\",\n    \"status\": \"DRAFT\",\n    \"reason\": \"Ready for review\",\n    \"repeats\": 1,\n    \"draftKey\": \"Q-043/follow-up/1\",\n    \"previous\": \"DRAFT\",\n    \"removed\": false\n  },\n  {\n    \"quote\": \"Q-044\",\n    \"status\": \"STOP\",\n    \"reason\": \"No permission\",\n    \"repeats\": 0,\n    \"draftKey\": null,\n    \"previous\": \"STOP\",\n    \"removed\": false\n  },\n  {\n    \"quote\": \"Q-045\",\n    \"status\": \"REVIEW\",\n    \"reason\": \"Delivery unknown\",\n    \"repeats\": 0,\n    \"draftKey\": null,\n    \"previous\": \"REVIEW\",\n    \"removed\": false\n  },\n  {\n    \"quote\": \"Q-046\",\n    \"status\": \"STOP\",\n    \"reason\": \"Already sent\",\n    \"repeats\": 0,\n    \"draftKey\": null,\n    \"previous\": \"STOP\",\n    \"removed\": false\n  },\n  {\n    \"quote\": \"Q-047\",\n    \"status\": \"WAIT\",\n    \"reason\": \"Not due\",\n    \"repeats\": 0,\n    \"draftKey\": null,\n    \"previous\": \"WAIT\",\n    \"removed\": false\n  },\n  {\n    \"quote\": \"Q-048\",\n    \"status\": \"REVIEW\",\n    \"reason\": \"Conflicting event ID\",\n    \"repeats\": null,\n    \"draftKey\": null,\n    \"previous\": \"REVIEW\",\n    \"removed\": false\n  }\n];\nconst rows = $input.all().map(r => r.json).sort((a,b) => a.quote.localeCompare(b.quote));\nif(rows.length!==expected.length) throw Error('Missing or extra decision');\nreturn rows.map(({text, lane, ...row},i) => {\n  const needsText = expected[i].status === \"DRAFT\";\n  if (Boolean(text) !== needsText || lane !== (needsText ? \"preview\" : \"withheld\")) throw Error(\"Wrong branch\");\n  if (!Object.keys(expected[i]).every(k=>row[k]===expected[i][k])) throw Error(\"Check \"+expected[i].quote);\n  return {json:row};\n});"
+      }
+    },
+    {
+      "id": "2073240f-016b-4575-8e90-03b3c151c809",
+      "name": "Read first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -30,
+        -70
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 900,
+        "height": 180,
+        "content": "## Who still needs a follow-up?\nRun the sample manually. Compare the queue at 16:00 UTC with the recheck at 16:02. Select Recheck 8 quotes to inspect the two removals.\n\nOnly synthetic data. No outbound actions. The final assertion is for this exact fixture."
+      }
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Two snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Two snapshots": {
+      "main": [
+        [
+          {
+            "node": "Recheck 8 quotes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recheck 8 quotes": {
+      "main": [
+        [
+          {
+            "node": "Draft allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft allowed?": {
+      "main": [
+        [
+          {
+            "node": "Preview only",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Withhold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview only": {
+      "main": [
+        [
+          {
+            "node": "Collect both paths",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Withhold": {
+      "main": [
+        [
+          {
+            "node": "Collect both paths",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Collect both paths": {
+      "main": [
+        [
+          {
+            "node": "Assert eight outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}
